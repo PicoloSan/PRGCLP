@@ -1,0 +1,48 @@
+*******************************************
+* PROGRAMA BASICO DA APOSTILA DE CLIPPER  *
+* AUTOR: GUSTAVO SCHMIDT LUCAS            *
+* DATA: FEVEREIRO DE 2011                 *
+* MODULO INCLUSAO DE DADOS                *
+*******************************************
+
+* rat_off()
+SAVE SCREEN TO TELA6
+
+CONEXAO()
+
+SET COLOR TO W+/BG
+@ 02,02,20,77 BOX(BORDA)
+SOMBRA(02,02,20,77)
+* rat_on()
+
+DO WHILE .T.
+  GO BOTTOM
+  VCODIGO := FIELDGET(1) + 1
+  VDIA    := SPACE(10)
+  VHORA   := SPACE(05)
+  VCOMPRO := SPACE(30)
+  VFIM    := SPACE(01)
+  @ 05,06 SAY "C‡DIGO......: " 
+  @ 05,20 SAY VCODIGO PICT "999"
+  @ 07,06 SAY "DIA.........: " GET VDIA    PICT "@!" VALID !EMPTY(VDIA)
+  @ 09,06 SAY "HORA........: " GET VHORA   PICT "@!" VALID !EMPTY(VHORA)
+  @ 11,06 SAY "COMPROMISSO.: " GET VCOMPRO PICT "@!" VALID !EMPTY(VCOMPRO)
+  @ 15,48 SAY "CONTINUAR? [S/N] " GET VFIM PICT "@!" VALID(VFIM$"SN")
+  READ
+  APPEND BLANK
+  REPLACE CODIGO WITH VCODIGO ,;
+          DIA    WITH VDIA    ,;
+          HORA   WITH VHORA   ,;
+          COMPRO WITH VCOMPRO
+  IF VFIM = "S"
+    LOOP
+  ELSE
+    EXIT
+  ENDIF
+ENDDO
+
+SET COLOR TO
+* rat_off()
+RESTORE SCREEN FROM TELA6
+* rat_on()
+RETURN
